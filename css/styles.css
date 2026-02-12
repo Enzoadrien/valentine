@@ -1,0 +1,221 @@
+:root {
+    --max-container: 1000px;
+    --gap-elements: clamp(0.75rem, 2vw, 1.5rem);
+
+    --title-size: clamp(2.5rem, 5vw, 6rem);
+    --icon-size: clamp(2rem, 5vw, 4rem);
+    --text-size: clamp(1rem, 2vw, 2rem);
+
+    --outline-color: hotpink;
+    --outline-color-100: rgb(246, 204, 225);
+    --color-fondo:  black;
+    --color-texto: white;
+
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    font-size: 10px;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--color-fondo);
+    background-image: url(https://media1.tenor.com/m/c9T-f5H2ki8AAAAC/happy-valentines.gif);
+    color: var(--color-texto);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Press Start 2P', cursive;
+}
+
+
+.container {
+    max-width: var(--max-container);
+    width: min(100%, 90vw);
+    padding: clamp(1rem, 3vw, 2rem);
+    text-align: center;
+}
+.div-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-elements);
+    flex-wrap: wrap;
+}
+
+.div-container i {
+    font-size: var(--icon-size);
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+}
+
+.titulo-container {
+    font-size: var(--title-size);
+    line-height: 1.1;
+    max-width: 100%;
+    text-shadow:
+        2px 0 var(--outline-color),
+        -2px 0 var(--outline-color),
+        0 2px var(--outline-color),
+        0 -2px var(--outline-color);
+    transform: scale();
+}
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+
+.parrafo-container {
+    font-size: var(--text-size);
+    margin-top: clamp(0.5rem, 2vw, 1rem);
+    color: var( --outline-color);
+    text-shadow:
+        1px 0 var(--color-texto),
+        -1px 0 var(--color-texto),
+        0 1px var(--color-texto),
+        0 -1px var(--color-texto)
+    ;
+    animation: desvanecer 5s ease-in-out infinite;
+}
+@keyframes desvanecer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.modal {
+    position: fixed;
+    inset: 0; /* top right bottom left */
+    background: rgba(0,0,0,.7);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;
+}
+.modal.active{
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content{
+    background: white;
+
+    width: min(90vw, 70rem);
+    height: min(85vh, 50rem);
+
+    border: 1rem double var(--outline-color);
+    border-radius: clamp(12px, 3vw, 2.5rem);
+
+}
+
+.text-modal-content{
+    width: 100%;
+    background-color: var(--outline-color-100);
+
+    text-align: center;
+
+    padding: 2rem;
+
+    border-top-left-radius:  clamp(0.05px, 1.5vw, 1.2rem);
+    border-top-right-radius: clamp(0.05px, 1.5vw, 1.2rem);
+    border-bottom: 2px solid var(--outline-color);
+}
+
+.text-modal{
+    font-size: clamp(1.5rem, 5vw, 4rem);
+    text-shadow: 
+        2px 0 var(--outline-color),
+        -4px 0 var(--outline-color),
+        0 2px var(--outline-color),
+        0 -4px var(--outline-color)
+    ;
+    color: var(--color-texto);
+}
+
+.img-modal-content{
+
+    width: 100%;
+    height: min(40vh, 50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 2rem;
+}
+
+.img-content{
+    width: 50%;
+    height: min(20vh, 40rem);
+
+}
+
+.img-modal{
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.buttons-modal-content{
+    width: 100%;
+    height: clamp(6rem, 30vh, 10rem); 
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    position: relative;
+}
+
+.btn{
+    width: clamp(6rem, 30vw, 15rem);
+
+    background-color: var(--outline-color-100);
+
+    padding: 1rem 1.5rem;
+
+    border-radius: clamp(0.5rem, 2vw, 1rem);
+    border: 2px solid var(--outline-color);
+    box-shadow: 2px 2px 10px var(--outline-color);
+
+    color: var(--color-texto);
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(1.2rem, 2vw, 2rem);
+    text-decoration: 
+        2px 0 var(--outline-color),
+        -2px 0 var(--outline-color),
+        0 2px var(--outline-color),
+        0 -2px var(--outline-color)
+    ;
+    
+    cursor: pointer;
+}
+#button-si,
+#button-no {
+    transition: transform 0.2s ease;
+}
+
+#player {
+  width: 0;
+  height: 0;
+  opacity: 0;
+  position: absolute;
+}
+
+@media (max-width: 480px) {
+    .div-container {
+        gap: 0.75rem;
+    }
+}
